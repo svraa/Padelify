@@ -1,0 +1,19 @@
+# Excel files (tidak perlu di-upload)
+*.xlsx
+*.xls
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Temp files
+*.tmp
+*.temp

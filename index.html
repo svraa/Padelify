@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Padelify – Play Smarter, Buy Faster, Padel Better</title>
+  <meta name="description" content="Padelify adalah platform terlengkap untuk booking lapangan padel, marketplace peralatan, booking coach, dan tutorial padel terbaik di Bekasi." />
+  <meta name="keywords" content="padel bekasi, booking lapangan padel, padel indonesia, padelify" />
+  <meta property="og:title" content="Padelify – Play Smarter, Buy Faster, Padel Better" />
+  <meta property="og:description" content="Platform padel #1 di Bekasi. Booking lapangan, coach, marketplace, dan tutorial dalam satu aplikasi." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body>
+
+<!-- ===== TOAST ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+  <a href="#" onclick="showPage('home'); closeMobileMenu()">Beranda</a>
+  <a href="#" onclick="showPage('booking'); closeMobileMenu()">Booking Lapangan</a>
+  <a href="#" onclick="showPage('marketplace'); closeMobileMenu()">Marketplace</a>
+  <a href="#" onclick="showPage('content'); closeMobileMenu()">Konten & Promo</a>
+  <a href="#" onclick="showPage('coach'); closeMobileMenu()">Booking Coach</a>
+  <a href="#" onclick="showPage('tutorial'); closeMobileMenu()">Tutorial</a>
+  <a href="#" onclick="showPage('home'); closeMobileMenu()" class="btn-primary" style="margin-top:10px;">Download App</a>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo" onclick="showPage('home')">
+    <img src="logo.png" alt="Padelify Logo" onerror="this.style.display='none'" />
+    <span class="nav-logo-text">Padelify</span>
+  </div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" id="nav-home" class="active" onclick="showPage('home'); return false;">Beranda</a></li>
+    <li><a href="#" id="nav-booking" onclick="showPage('booking'); return false;">Booking</a></li>
+    <li><a href="#" id="nav-marketplace" onclick="showPage('marketplace'); return false;">Marketplace</a></li>
+    <li><a href="#" id="nav-content" onclick="showPage('content'); return false;">Konten</a></li>
+    <li><a href="#" id="nav-coach" onclick="showPage('coach'); return false;">Coach</a></li>
+    <li><a href="#" id="nav-tutorial" onclick="showPage('tutorial'); return false;">Tutorial</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <div class="cart-badge" onclick="showPage('marketplace')" title="Keranjang Belanja">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+    <button class="btn-login" onclick="showToast('Silakan masuk ke akun kamu!', 'success')">Masuk</button>
+    <button class="btn-signup" onclick="showToast('Fitur pendaftaran segera hadir!', 'success')">Daftar Gratis</button>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================================================
+     PAGE: HOME
+     =================================================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO — Single column, no right widget -->
+  <section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-container hero-single">
+      <div class="hero-content hero-content-center">
+
+        <h1 class="hero-title">
+          Selamat Datang di<br/>
+          <span class="brand-name">Padelify</span>
+        </h1>
+        <p class="hero-tagline">Play Smarter, Buy Faster, Padel Better</p>
+        <p class="hero-desc">
+          Satu platform untuk booking lapangan padel real-time, marketplace peralatan terlengkap, booking coach profesional, dan tutorial dari dasar hingga mahir.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary" onclick="showPage('booking'); return false;">
+            Booking Sekarang
+          </a>
+          <a href="#" class="btn-secondary" onclick="showPage('tutorial'); return false;">
+            Lihat Tutorial
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Lapangan di Bekasi</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Coach Profesional</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Produk Tersedia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FITUR UTAMA -->
+  <section class="section features-section">
+    <div class="section-container">
+      <div class="section-header fade-in-up">
+        <div class="section-tag">Platform Lengkap</div>
+        <h2 class="section-title">Semua yang Kamu Butuhkan<br/><span class="highlight">Ada di Padelify</span></h2>
+        <p class="section-desc">Dari booking lapangan hingga beli raket, dari latihan bareng coach hingga konten viral — semua dalam satu genggaman.</p>
+      </div>
+      <div class="features-grid">
+        <a href="#" class="feature-card fade-in-up" onclick="showPage('booking'); return false;">
+          <div class="feature-icon">🏟️</div>
+          <div class="feature-title">Booking Lapangan Real-Time</div>
+          <div class="feature-desc">Cek ketersediaan dan booking lapangan padel di Bekasi secara instan. Pilih court, jam, dan bayar langsung!</div>
+          <div class="feature-arrow">Booking sekarang →</div>
+        </a>
+        <a href="#" class="feature-card fade-in-up" onclick="showPage('marketplace'); return false;">
+          <div class="feature-icon">🛒</div>
+          <div class="feature-title">Marketplace Perlengkapan</div>
+          <div class="feature-desc">Raket, bola, sepatu, tas, dan aksesoris padel terlengkap dari brand terpercaya. Harga bersaing, pengiriman cepat.</div>
+          <div class="feature-arrow">Belanja sekarang →</div>
+        </a>
+        <a href="#" class="feature-card fade-in-up" onclick="showPage('content'); return false;">
+          <div class="feature-icon">📸</div>
+          <div class="feature-title">Konten & Promosi</div>
+          <div class="feature-desc">Promosikan lapangan atau produkmu dengan selebgram atau tim konten profesional Padelify.</div>
+          <div class="feature-arrow">Mulai promosi →</div>
+        </a>
+        <a href="#" class="feature-card fade-in-up" onclick="showPage('coach'); return false;">
+          <div class="feature-icon">🎾</div>
+          <div class="feature-title">Booking Coach</div>
+          <div class="feature-desc">Latih skill padelmu bersama coach berpengalaman. Lihat harga, jadwal, dan booking langsung di aplikasi.</div>
+          <div class="feature-arrow">Cari coach →</div>
+        </a>
+        <a href="#" class="feature-card fade-in-up" onclick="showPage('tutorial'); return false;">
+          <div class="feature-icon">🎬</div>
+          <div class="feature-title">Tutorial Padel</div>
+          <div class="feature-desc">Belajar dari nol atau tingkatkan skill dengan video tutorial dari basic, intermediate, hingga advanced.</div>
+          <div class="feature-arrow">Mulai belajar →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+</div>
+
+<!-- ===================================================
+     PAGE: BOOKING
+     =================================================== -->
+<div class="page" id="page-booking">
+  <div style="padding-top:80px; min-height:100vh; background: var(--black-bg);">
+    <div class="section-container" style="padding: 40px 24px;">
+      <div class="section-header fade-in-up" style="margin-bottom:40px;">
+        <div class="section-tag">Real-Time Availability</div>
+        <h1 class="section-title">Booking <span class="highlight">Lapangan Padel</span></h1>
+        <p class="section-desc">Cek ketersediaan real-time dan booking lapangan di area Bekasi dalam hitungan detik.</p>
+      </div>
+
+      <!-- FILTER — only Semua, Regular, Premium -->
+      <div class="filter-bar fade-in-up">
+        <span style="font-size:0.85rem; color: var(--gray-400); font-weight:600;">Filter:</span>
+        <button class="filter-chip active" onclick="filterCourts(this, 'all')">Semua</button>
+        <button class="filter-chip" onclick="filterCourts(this, 'regular')">Regular</button>
+        <button class="filter-chip" onclick="filterCourts(this, 'premium')">Premium</button>
+      </div>
+
+      <!-- COURTS GRID -->
+      <div class="courts-grid" id="bookingCourtsGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     PAGE: MARKETPLACE
+     =================================================== -->
+<div class="page" id="page-marketplace">
+  <div style="padding-top:80px; min-height:100vh; background: var(--black-bg);">
+    <div class="section-container" style="padding: 40px 24px;">
+      <div class="section-header fade-in-up">
+        <div class="section-tag">Padelify Store</div>
+        <h1 class="section-title">Marketplace <span class="highlight">Perlengkapan Padel</span></h1>
+        <p class="section-desc">Raket, bola, sepatu, tas, dan aksesoris padel dari vendor terpercaya. Pengiriman ke seluruh Indonesia.</p>
+      </div>
+
+      <div class="filter-bar fade-in-up">
+        <button class="filter-chip active" onclick="filterProducts(this, 'semua')">Semua</button>
+        <button class="filter-chip" onclick="filterProducts(this, 'raket')">Raket</button>
+        <button class="filter-chip" onclick="filterProducts(this, 'bola')">Bola</button>
+        <button class="filter-chip" onclick="filterProducts(this, 'pakaian')">Pakaian</button>
+        <button class="filter-chip" onclick="filterProducts(this, 'tas')">Tas</button>
+        <button class="filter-chip" onclick="filterProducts(this, 'aksesoris')">Aksesoris</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     PAGE: KONTEN & PROMO
+     =================================================== -->
+<div class="page" id="page-content">
+  <div style="padding-top:80px; min-height:100vh; background: var(--black-card);">
+    <div class="section-container" style="padding: 40px 24px;">
+      <div class="section-header fade-in-up">
+        <div class="section-tag">Padelify Content</div>
+        <h1 class="section-title">Konten & <span class="highlight">Promosi</span></h1>
+        <p class="section-desc">Promosikan lapangan atau produkmu lewat selebgram atau tim konten profesional Padelify. Jangkau ribuan padel lovers!</p>
+      </div>
+
+      <!-- SELEBGRAM SECTION — always visible -->
+      <div id="selebgramSection">
+        <div class="divider"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:4px;">Kreator & Selebgram</h3>
+            <p style="font-size:0.82rem; color:var(--gray-400);">Klik kreator untuk lanjut booking & pembayaran.</p>
+          </div>
+          <button class="btn-secondary" style="font-size:0.8rem;padding:8px 18px;" onclick="openRequestModal()">+ Request Selebgram Lain</button>
+        </div>
+        <div class="selebs-grid" id="selebsGrid"></div>
+      </div>
+
+      <!-- TIM KONTEN SECTION — always visible -->
+      <div id="teamContentSection" style="margin-top:48px;">
+        <div class="divider"></div>
+        <div style="margin-bottom:24px;">
+          <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:4px;">Tim Konten Padelify</h3>
+          <p style="font-size:0.82rem; color:var(--gray-400);">Pilih kreator konten kami untuk produksi foto, video, dan reels profesional.</p>
+        </div>
+        <div class="features-grid" id="teamPackagesGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     PAGE: COACH
+     =================================================== -->
+<div class="page" id="page-coach">
+  <div style="padding-top:80px; min-height:100vh; background: var(--black-bg);">
+    <div class="section-container" style="padding: 40px 24px;">
+      <div class="section-header fade-in-up">
+        <div class="section-tag">Certified Coaches</div>
+        <h1 class="section-title">Booking <span class="highlight">Coach Padel</span></h1>
+        <p class="section-desc">Latih skill padelmu bersama coach berpengalaman dan bersertifikat. Klik coach untuk langsung booking sesi.</p>
+      </div>
+
+      <!-- Langsung tampilkan semua coach tanpa filter -->
+      <div class="coaches-grid" id="coachesGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     PAGE: TUTORIAL
+     =================================================== -->
+<div class="page" id="page-tutorial">
+  <div style="padding-top:80px; min-height:100vh; background: var(--black-bg);">
+    <div class="section-container" style="padding: 40px 24px;">
+      <div class="section-header fade-in-up">
+        <div class="section-tag">Belajar Padel</div>
+        <h1 class="section-title">Tutorial <span class="highlight">Bermain Padel</span></h1>
+        <p class="section-desc">Dari pemula hingga profesional. Video tutorial berkualitas tinggi oleh coach berpengalaman.</p>
+      </div>
+
+      <div class="tutorial-tabs fade-in-up" id="tutorialTabs">
+        <button class="tutorial-tab active" onclick="showTutorialLevel('basic', this)">Basic</button>
+        <button class="tutorial-tab" onclick="showTutorialLevel('intermediate', this)">Intermediate</button>
+        <button class="tutorial-tab" onclick="showTutorialLevel('advanced', this)">Advanced</button>
+      </div>
+
+      <div id="tutorialBasicContent">
+        <div class="tutorial-grid" id="basicTutorials"></div>
+      </div>
+
+      <div id="tutorialIntermediateContent" style="display:none;">
+        <div class="sub-banner" style="margin-bottom:32px;">
+          <div class="section-tag" style="background: rgba(234,179,8,0.1); color: var(--yellow-primary); border-color: rgba(234,179,8,0.2); margin-bottom:12px;">Premium Content</div>
+          <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:10px;">Tingkatkan Skill ke Level Berikutnya</h3>
+          <p style="color: var(--gray-400); font-size:0.875rem; margin-bottom:20px;">Akses video intermediate & advanced dengan berlangganan Padelify Premium</p>
+          <div class="sub-plans">
+            <div class="sub-plan" onclick="showToast('Langganan 1 Bulan berhasil dipilih!', 'success')">
+              <div class="sub-plan-name">1 Bulan</div>
+              <div class="sub-plan-price">Rp 49.000</div>
+              <div class="sub-plan-period">/bulan</div>
+            </div>
+            <div class="sub-plan popular" onclick="showToast('Langganan 3 Bulan berhasil dipilih!', 'success')">
+              <div class="sub-popular-tag">POPULER</div>
+              <div class="sub-plan-name">3 Bulan</div>
+              <div class="sub-plan-price">Rp 120.000</div>
+              <div class="sub-plan-period">/3 bulan</div>
+            </div>
+            <div class="sub-plan" onclick="showToast('Langganan 1 Tahun berhasil dipilih!', 'success')">
+              <div class="sub-plan-name">1 Tahun</div>
+              <div class="sub-plan-price">Rp 399.000</div>
+              <div class="sub-plan-period">/tahun</div>
+            </div>
+          </div>
+        </div>
+        <div class="tutorial-grid" id="intermediateTutorials"></div>
+      </div>
+
+      <div id="tutorialAdvancedContent" style="display:none;">
+        <div class="sub-banner" style="margin-bottom:32px; border-color: rgba(239,68,68,0.2);">
+          <div class="section-tag" style="background: rgba(239,68,8,0.1); color: #ef4444; border-color: rgba(239,68,68,0.2); margin-bottom:12px;">Pro Content</div>
+          <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:10px;">Teknik Tingkat Lanjut untuk Pro Player</h3>
+          <p style="color: var(--gray-400); font-size:0.875rem; margin-bottom:20px;">Khusus subscriber Premium. Dapatkan teknik kompetitif dari coach nasional.</p>
+          <button class="btn-primary" onclick="showToast('Upgrade ke Premium sekarang!', 'success')">
+            Upgrade ke Premium
+          </button>
+        </div>
+        <div class="tutorial-grid" id="advancedTutorials"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     MODAL: COURT DETAIL + BOOKING
+     =================================================== -->
+<div class="modal-overlay" id="courtModal">
+  <div class="modal" style="max-width:720px;">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="courtModalTitle">Detail Lapangan</div>
+        <div style="font-size:0.75rem; color: var(--gray-400); margin-top:2px;" id="courtModalLocation"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('courtModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- STEPS -->
+      <div class="booking-steps" id="bookingSteps">
+        <div class="step-item">
+          <div class="step-circle active" id="step1">1</div>
+          <div class="step-label active">Pilih Jadwal</div>
+        </div>
+        <div class="step-line" id="line1"></div>
+        <div class="step-item">
+          <div class="step-circle" id="step2">2</div>
+          <div class="step-label">Pilih Court</div>
+        </div>
+        <div class="step-line" id="line2"></div>
+        <div class="step-item">
+          <div class="step-circle" id="step3">3</div>
+          <div class="step-label">Tambah Coach</div>
+        </div>
+        <div class="step-line" id="line3"></div>
+        <div class="step-item">
+          <div class="step-circle" id="step4">4</div>
+          <div class="step-label">Pembayaran</div>
+        </div>
+        <div class="step-line" id="line4"></div>
+        <div class="step-item">
+          <div class="step-circle" id="step5">✓</div>
+          <div class="step-label">Selesai</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: DATE + TIME -->
+      <div id="bookingStep1">
+        <div style="background:linear-gradient(135deg,#0d2b1a,#0f172a); border-radius:var(--radius-md); padding:16px; margin-bottom:20px; display:flex; gap:16px; align-items:center;">
+          <div style="font-size:3rem;" id="courtEmoji">🏟️</div>
+          <div>
+            <div style="font-weight:700; font-size:1.05rem;" id="courtDetailName">Padelify</div>
+            <div style="font-size:0.8rem; color:var(--gray-400);" id="courtDetailInfo"></div>
+            <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;" id="courtDetailTags"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pilih Tanggal</label>
+          <input type="date" class="form-input" id="bookingDate" min="" />
+        </div>
+        <div>
+          <label class="form-label">Pilih Jam (Durasi 1 Jam)</label>
+          <div class="time-slots-grid" id="timeSlotsGrid"></div>
+        </div>
+        <div style="margin-top:24px; display:flex; justify-content:flex-end;">
+          <button class="btn-primary" onclick="bookingNext(2)" id="toStep2Btn" disabled style="opacity:0.5;">
+            Pilih Court →
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: COURT SELECT -->
+      <div id="bookingStep2" style="display:none;">
+        <div style="margin-bottom:16px; padding:12px 16px; background:rgba(34,197,94,0.06); border-radius:var(--radius-md); border:1px solid rgba(34,197,94,0.15);">
+          <div style="font-size:0.8rem; color:var(--gray-400);">Jadwal dipilih:</div>
+          <div style="font-weight:700; color:var(--green-light);" id="selectedScheduleSummary"></div>
+        </div>
+        <label class="form-label">Pilih Court</label>
+        <div class="courts-select-grid" id="courtsSelectGrid"></div>
+        <div style="margin-top:24px; display:flex; justify-content:space-between;">
+          <button class="btn-secondary" onclick="bookingNext(1)">← Kembali</button>
+          <button class="btn-primary" onclick="bookingNext(3)" id="toStep3Btn" disabled style="opacity:0.5;">
+            Pilih Coach →
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: COACH -->
+      <div id="bookingStep3" style="display:none;">
+        <div style="margin-bottom:20px; padding:12px 16px; background:rgba(34,197,94,0.06); border-radius:var(--radius-md); border:1px solid rgba(34,197,94,0.15);">
+          <div style="font-size:0.8rem; color:var(--gray-400);">Court terpilih:</div>
+          <div style="font-weight:700; color:var(--green-light);" id="selectedCourtSummary"></div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <label class="form-label" style="margin-bottom:0;">Tambah Coach? (Opsional)</label>
+          <button class="btn-secondary" style="font-size:0.75rem; padding:6px 14px;" onclick="skipCoach()">Lewati →</button>
+        </div>
+        <div style="display:grid; gap:12px;" id="coachSelectList"></div>
+      </div>
+
+      <!-- STEP 4: PAYMENT -->
+      <div id="bookingStep4" style="display:none;">
+        <div id="bookingSummaryBox"></div>
+        <label class="form-label">Metode Pembayaran</label>
+        <div class="payment-methods">
+          <div class="payment-method" onclick="selectPayment(this, 'GoPay')">
+            <div class="payment-icon"><img src="Payment/Gopay.png" alt="GoPay" style="width:38px;height:38px;object-fit:contain;"/></div>
+            <div class="payment-name">GoPay</div>
+          </div>
+          <div class="payment-method" onclick="selectPayment(this, 'DANA')">
+            <div class="payment-icon"><img src="Payment/Dana.png" alt="DANA" style="width:38px;height:38px;object-fit:contain;"/></div>
+            <div class="payment-name">DANA</div>
+          </div>
+          <div class="payment-method" onclick="selectPayment(this, 'ShopeePay')">
+            <div class="payment-icon"><img src="Payment/ShopeePay.png" alt="ShopeePay" style="width:38px;height:38px;object-fit:contain;"/></div>
+            <div class="payment-name">ShopeePay</div>
+          </div>
+          <div class="payment-method" onclick="selectPayment(this, 'BCA')">
+            <div class="payment-icon"><img src="Payment/BCA.png" alt="BCA" style="width:38px;height:38px;object-fit:contain;"/></div>
+            <div class="payment-name">BCA</div>
+          </div>
+          <div class="payment-method" onclick="selectPayment(this, 'Mandiri')">
+            <div class="payment-icon"><img src="Payment/Mandiri.png" alt="Mandiri" style="width:38px;height:38px;object-fit:contain;"/></div>
+            <div class="payment-name">Mandiri</div>
+          </div>
+          <div class="payment-method" onclick="selectPayment(this, 'QRIS')">
+            <div class="payment-icon"><img src="Payment/QRIS.png" alt="QRIS" style="width:38px;height:38px;object-fit:contain;"/></div>
+            <div class="payment-name">QRIS</div>
+          </div>
+        </div>
+        <div style="margin-top:24px; display:flex; justify-content:space-between;">
+          <button class="btn-secondary" onclick="bookingNext(3)">← Kembali</button>
+          <button class="btn-primary" onclick="processPayment()" id="payBtn" disabled style="opacity:0.5;">
+            Bayar Sekarang
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 5: SUCCESS -->
+      <div id="bookingStep5" style="display:none;">
+        <div class="success-state">
+          <div class="success-icon-check"></div>
+          <div class="success-title">Booking Berhasil!</div>
+          <p class="success-desc">Lapanganmu sudah di-booking. Cek email untuk detail konfirmasi.</p>
+          <div style="margin-top:24px; padding:20px; background:rgba(34,197,94,0.06); border-radius:var(--radius-md); border:1px solid rgba(34,197,94,0.15); text-align:left;" id="bookingConfirmBox"></div>
+          <div style="margin-top:24px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="closeModal('courtModal'); showPage('booking');">Booking Lagi</button>
+            <button class="btn-secondary" onclick="closeModal('courtModal')">Tutup</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PRODUCT DETAIL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal" style="max-width:600px;">
+    <div class="modal-header">
+      <div class="modal-title" id="productModalTitle">Detail Produk</div>
+      <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+    </div>
+    <div class="modal-body" id="productModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: COACH DETAIL + PAYMENT -->
+<div class="modal-overlay" id="coachModal">
+  <div class="modal" style="max-width:660px;">
+    <div class="modal-header">
+      <div class="modal-title" id="coachModalTitle">Book Coach</div>
+      <button class="modal-close" onclick="closeModal('coachModal')">✕</button>
+    </div>
+    <div class="modal-body" id="coachModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: SELEB BOOKING + PAYMENT -->
+<div class="modal-overlay" id="selebModal">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-header">
+      <div class="modal-title" id="selebModalTitle">Book Selebgram</div>
+      <button class="modal-close" onclick="closeModal('selebModal')">✕</button>
+    </div>
+    <div class="modal-body" id="selebModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: TIM KONTEN BOOKING + PAYMENT -->
+<div class="modal-overlay" id="timKontenModal">
+  <div class="modal" style="max-width:580px;">
+    <div class="modal-header">
+      <div class="modal-title" id="timKontenModalTitle">Book Tim Konten</div>
+      <button class="modal-close" onclick="closeModal('timKontenModal')">✕</button>
+    </div>
+    <div class="modal-body" id="timKontenModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: TUTORIAL PLAYER -->
+<div class="modal-overlay" id="tutorialModal">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-header">
+      <div class="modal-title" id="tutorialModalTitle">Tutorial</div>
+      <button class="modal-close" onclick="closeModal('tutorialModal')">✕</button>
+    </div>
+    <div class="modal-body" id="tutorialModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: REQUEST SELEBGRAM -->
+<div class="modal-overlay" id="requestModal">
+  <div class="modal" style="max-width:500px;">
+    <div class="modal-header">
+      <div class="modal-title">Request Selebgram</div>
+      <button class="modal-close" onclick="closeModal('requestModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="requestStep1">
+        <p style="color:var(--gray-400); font-size:0.875rem; margin-bottom:20px;">Tidak menemukan selebgram yang kamu inginkan? Request di sini dan tim kami akan menghubunginya!</p>
+        <div class="form-group">
+          <label class="form-label">Nama / Username Instagram Selebgram</label>
+          <input type="text" class="form-input" id="requestSelebName" placeholder="@username_instagram" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Jenis Konten</label>
+          <select class="form-select" id="requestContentType">
+            <option value="">Pilih jenis konten</option>
+            <option value="feed">Feed Post Instagram</option>
+            <option value="story">Instagram Story</option>
+            <option value="reels">Reels / TikTok Video</option>
+            <option value="review">Review Produk</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Budget Perkiraan (Opsional)</label>
+          <input type="text" class="form-input" id="requestBudget" placeholder="Contoh: Rp 5.000.000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Keterangan Tambahan</label>
+          <textarea class="form-textarea" id="requestMessage" placeholder="Ceritakan kebutuhan promosimu..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%; justify-content:center;" onclick="submitRequest()">Kirim Request</button>
+      </div>
+      <div id="requestStep2" style="display:none;">
+        <div class="success-state">
+          <div class="success-icon-check"></div>
+          <div class="success-title">Request Terkirim!</div>
+          <p class="success-desc">Tim Padelify akan segera menghubungi selebgram pilihanmu dan mengirimkan konfirmasi dalam 1x24 jam.</p>
+          <div id="requestConfirmBox" style="margin-top:20px;padding:16px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.15);border-radius:var(--radius-md);text-align:left;"></div>
+          <button class="btn-primary" style="margin-top:20px;" onclick="closeModal('requestModal')">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PRODUCT PAYMENT -->
+<div class="modal-overlay" id="productPayModal">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-header">
+      <div class="modal-title" id="productPayModalTitle">Order Produk</div>
+      <button class="modal-close" onclick="closeModal('productPayModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:24px;">
+        <div style="display:flex;align-items:center;gap:6px;"><div id="pps1" class="step-circle active">1</div><span style="font-size:0.72rem;color:var(--green-light);">Detail Order</span></div>
+        <div class="step-line" id="ppline1"></div>
+        <div style="display:flex;align-items:center;gap:6px;"><div id="pps2" class="step-circle">2</div><span style="font-size:0.72rem;color:var(--gray-400);">Pembayaran</span></div>
+        <div class="step-line" id="ppline2"></div>
+        <div style="display:flex;align-items:center;gap:6px;"><div id="pps3" class="step-circle">3</div><span style="font-size:0.72rem;color:var(--gray-400);">Selesai</span></div>
+      </div>
+      <div id="ppStep1">
+        <div class="form-group"><label class="form-label">Jumlah</label><input type="number" class="form-input" id="ppQty" min="1" max="10" value="1" /></div>
+        <div class="form-group"><label class="form-label">Nama Penerima</label><input type="text" class="form-input" id="ppName" placeholder="Nama lengkap" /></div>
+        <div class="form-group"><label class="form-label">Alamat Pengiriman</label><textarea class="form-textarea" id="ppAddress" placeholder="Alamat lengkap, Kecamatan, Kota, Kode Pos"></textarea></div>
+        <div style="display:flex;justify-content:flex-end;"><button class="btn-primary" onclick="ppGoToStep(2)">Lanjut ke Pembayaran →</button></div>
+      </div>
+      <div id="ppStep2" style="display:none;">
+        <div class="booking-summary" style="margin-bottom:20px;" id="ppSummaryBox"></div>
+        <label class="form-label">Metode Pembayaran</label>
+        <div class="payment-methods">
+          <div class="payment-method" onclick="selectPpPayment(this,'GoPay')"><div class="payment-icon"><img src="Payment/Gopay.png" alt="GoPay" style="width:38px;height:38px;object-fit:contain;"/></div><div class="payment-name">GoPay</div></div>
+          <div class="payment-method" onclick="selectPpPayment(this,'DANA')"><div class="payment-icon"><img src="Payment/Dana.png" alt="DANA" style="width:38px;height:38px;object-fit:contain;"/></div><div class="payment-name">DANA</div></div>
+          <div class="payment-method" onclick="selectPpPayment(this,'ShopeePay')"><div class="payment-icon"><img src="Payment/ShopeePay.png" alt="ShopeePay" style="width:38px;height:38px;object-fit:contain;"/></div><div class="payment-name">ShopeePay</div></div>
+          <div class="payment-method" onclick="selectPpPayment(this,'BCA')"><div class="payment-icon"><img src="Payment/BCA.png" alt="BCA" style="width:38px;height:38px;object-fit:contain;"/></div><div class="payment-name">BCA</div></div>
+          <div class="payment-method" onclick="selectPpPayment(this,'Mandiri')"><div class="payment-icon"><img src="Payment/Mandiri.png" alt="Mandiri" style="width:38px;height:38px;object-fit:contain;"/></div><div class="payment-name">Mandiri</div></div>
+          <div class="payment-method" onclick="selectPpPayment(this,'QRIS')"><div class="payment-icon"><img src="Payment/QRIS.png" alt="QRIS" style="width:38px;height:38px;object-fit:contain;"/></div><div class="payment-name">QRIS</div></div>
+        </div>
+        <div style="margin-top:20px;display:flex;justify-content:space-between;">
+          <button class="btn-secondary" onclick="ppGoToStep(1)">Kembali</button>
+          <button class="btn-primary" id="ppPayBtn" onclick="processProductPayment()" disabled style="opacity:0.5;">Bayar Sekarang</button>
+        </div>
+      </div>
+      <div id="ppStep3" style="display:none;">
+        <div class="success-state">
+          <div class="success-icon-check"></div>
+          <div class="success-title">Pesanan Berhasil!</div>
+          <p class="success-desc">Pesananmu sedang diproses. Vendor akan mengkonfirmasi dalam 1x24 jam.</p>
+          <div id="ppConfirmBox" style="margin-top:20px;padding:16px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.15);border-radius:var(--radius-md);text-align:left;"></div>
+          <button class="btn-primary" style="margin-top:20px;" onclick="closeModal('productPayModal')">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     FOOTER
+     =================================================== -->
+<footer class="footer" id="mainFooter">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Padelify" onerror="this.style.display='none'" />
+          <span style="font-family:'Outfit',sans-serif; font-size:1.3rem; font-weight:800; background:linear-gradient(135deg,var(--green-primary),var(--yellow-primary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Padelify</span>
+        </div>
+        <p class="footer-desc">Platform padel #1 di Bekasi. Booking lapangan, marketplace peralatan, booking coach, dan tutorial padel — semua dalam satu aplikasi.</p>
+        <div class="footer-socials">
+          <div class="social-btn" title="Instagram" onclick="showToast('Follow @padelify di Instagram!','success')">📸</div>
+          <div class="social-btn" title="TikTok" onclick="showToast('Follow @padelify di TikTok!','success')">🎵</div>
+          <div class="social-btn" title="YouTube" onclick="showToast('Subscribe channel Padelify!','success')">▶️</div>
+          <div class="social-btn" title="WhatsApp" onclick="showToast('Chat admin Padelify!','success')">💬</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showPage('booking'); return false;">Booking Lapangan</a></li>
+          <li><a href="#" onclick="showPage('marketplace'); return false;">Marketplace</a></li>
+          <li><a href="#" onclick="showPage('coach'); return false;">Booking Coach</a></li>
+          <li><a href="#" onclick="showPage('tutorial'); return false;">Tutorial Padel</a></li>
+          <li><a href="#" onclick="showPage('content'); return false;">Konten & Promo</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Lapangan</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showPage('booking'); return false;">AF Padel Metropolitan Mall</a></li>
+          <li><a href="#" onclick="showPage('booking'); return false;">AF Padel Perjuangan</a></li>
+          <li><a href="#" onclick="showPage('booking'); return false;">Agafi Court Social Hub</a></li>
+          <li><a href="#" onclick="showPage('booking'); return false;">GoPlay Padel Bekasi</a></li>
+          <li><a href="#" onclick="showPage('booking'); return false;">Kinetic Padel Arena</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Bantuan</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showToast('CS aktif 08:00–22:00 WIB','success')">Hubungi Kami</a></li>
+          <li><a href="#" onclick="showToast('FAQ segera tersedia','success')">FAQ</a></li>
+          <li><a href="#" onclick="showToast('Syarat & Ketentuan','success')">Syarat & Ketentuan</a></li>
+          <li><a href="#" onclick="showToast('Kebijakan Privasi','success')">Kebijakan Privasi</a></li>
+          <li><a href="#" onclick="showToast('Jadilah mitra Padelify!','success')">Jadi Mitra</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        © 2025 <span>Padelify</span> — Play Smarter, Buy Faster, Padel Better
+      </div>
+      <div style="font-size:0.8rem; color:var(--gray-400);">Made with love in Bekasi, Indonesia</div>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
